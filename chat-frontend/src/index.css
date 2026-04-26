@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base:      #0c0c0f;
+    --bg-surface:   #131316;
+    --bg-elevated:  #1a1a1f;
+    --bg-hover:     #202026;
+    --border:       #2a2a32;
+    --border-light: #333340;
+    --accent:       #6c63ff;
+    --accent-hover: #7b73ff;
+    --accent-dim:   rgba(108, 99, 255, 0.15);
+    --text-primary: #f0f0f5;
+    --text-secondary:#9090a8;
+    --text-muted:   #5a5a70;
+    --online:       #22c55e;
+    --sent:         #9090a8;
+    --delivered:    #9090a8;
+    --read:         #6c63ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body, #root {
+    height: 100%;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full bg-transparent border border-[var(--border)] rounded-xl px-4 py-3
+           text-[var(--text-primary)] text-sm placeholder-[var(--text-muted)]
+           focus:outline-none focus:border-[var(--accent)]
+           transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white
+           font-medium text-sm rounded-xl py-3 px-4
+           transition-all duration-200 active:scale-[0.98] disabled:opacity-40
+           disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-[var(--bg-hover)] text-[var(--text-secondary)]
+           hover:text-[var(--text-primary)] rounded-lg px-3 py-2 text-sm
+           transition-colors duration-150;
+  }
+
+  .surface { background: var(--bg-surface); }
+  .elevated { background: var(--bg-elevated); }
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+}
