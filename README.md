@@ -24,7 +24,7 @@ A real-time messaging platform built using React, Node.js, and WebSockets that e
 ## ⚙️ Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/relay-chat-platform.git
+git clone https://github.com/ReetuPailla/relay-chat-platform.git
 cd relay-chat-platform
 npm install
 ```
